@@ -73,8 +73,6 @@ jobs:
   semgrep-sast:
     name: Semgrep SAST
     runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep:latest
     timeout-minutes: 15
     permissions:
       contents: read
@@ -85,6 +83,13 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Semgrep (pinned version)
+        run: pip install "setuptools<81" "semgrep==${SEMGREP_VERSION}"
       # 1) Full report (all severities) -> SARIF. Does not fail the build.
       - name: Semgrep scan (report, all severities)
         run: semgrep scan $SEMGREP_ARGS --sarif-output=semgrep.sarif
