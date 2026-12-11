@@ -89,7 +89,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Install Semgrep (pinned version)
-        run: pip install "semgrep==${SEMGREP_VERSION}"
+        run: pip install "setuptools<81" "semgrep==${SEMGREP_VERSION}"
 
       # 1) Full report (all severities) -> SARIF. Does not fail the build.
       - name: Semgrep scan (report, all severities)
